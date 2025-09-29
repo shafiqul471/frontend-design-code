@@ -1,0 +1,92 @@
+<style>
+    body,
+    html {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        height: 100%;
+        background: #000;
+    }
+
+    h2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: "Protest Revolution", sans-serif;
+        color: #fff;
+        font-size: 80px;
+        margin: 0;
+        z-index: 10;
+        text-align: center;
+        width: 100%;
+    }
+
+    .bubble {
+        position: absolute;
+        background-color: rgba(0, 255, 255, 0.7);
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+    }
+
+    @keyframes moveBubbles {
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-300%);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+</style>
+<!DOCTYPE html>
+<html lang="en">
+<!-- divinectorweb.com -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated background using HTML CSS and Vanilla Javascript</title>
+    <link href="https://fonts.googleapis.com/css2?family=Protest+Revolution&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Background Animation</h2>
+    <div class="bubbles" id="bubbles"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const ani = document.getElementById('bubbles');
+            const nums = 50;
+            for (let i = 0; i < nums; i++) {
+                createBubble();
+            }
+
+            function createBubble() {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                ani.appendChild(bubble);
+                const size = Math.random() * 20 + 5;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                const xPos = Math.random() * window.innerWidth;
+                const yPos = Math.random() * window.innerHeight;
+                bubble.style.left = `${xPos}px`;
+                bubble.style.top = `${yPos}px`;
+                const duration = Math.random() * 8 + 4;
+                bubble.style.animation = `moveBubbles ${duration}s linear infinite`;
+                const delay = Math.random() * duration;
+                bubble.style.animationDelay = `-${delay}s`;
+            }
+        });
+    </script>
+</body>
+
+</html>

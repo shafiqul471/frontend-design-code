@@ -1,0 +1,55 @@
+<style>
+    html {
+        width: 100%;
+        height: 100%;
+        display: table;
+    }
+
+    body {
+        width: 100%;
+        height: 100%;
+        display: table-cell;
+        text-align: center;
+        vertical-align: middle;
+        background: #edf3f3;
+    }
+
+    img {
+        border: none;
+    }
+
+    #box {
+        width: 100%;
+        max-width: 400px;
+        padding-bottom: 6em;
+    }
+</style>
+<!DOCTYPE html>
+<html lang="en">
+<!--divinectorweb.com-->
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product magnifier effect HTML CSS & JS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/magnify/2.3.3/css/magnify.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <a href="https://i.postimg.cc/28SR1QQW/1.jpg"><img alt="" class="zoom" id="box"
+            src="https://i.postimg.cc/bNVXkZgB/2.jpg"></a>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnify/2.3.3/js/jquery.magnify.min.js">
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('.zoom').magnify();
+        });
+    </script>
+</body>
+
+</html>
